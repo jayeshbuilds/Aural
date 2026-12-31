@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="218" viewBox="0 0 174 218">
+<defs>
+<radialGradient id="t" cx=".75" cy=".38" r=".72"><stop stop-color="#77777b"/><stop offset=".58" stop-color="#323235"/><stop offset=".84" stop-color="#49494b"/><stop offset="1" stop-color="#161618"/></radialGradient>
+<radialGradient id="b" cx=".31" cy=".07" r=".89"><stop stop-color="#bcbcc0"/><stop offset=".16" stop-color="#59595d"/><stop offset=".51" stop-color="#252527"/><stop offset=".83" stop-color="#09090b"/><stop offset="1" stop-color="#333338"/></radialGradient>
+<linearGradient id="s"><stop stop-color="#141416"/><stop offset=".07" stop-color="#343437"/><stop offset=".2" stop-color="#535357"/><stop offset=".38" stop-color="#434347"/><stop offset=".83" stop-color="#1d1d20"/><stop offset=".96" stop-color="#2a2a2d"/><stop offset="1" stop-color="#555559"/></linearGradient>
+<linearGradient id="e" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset=".18" stop-color="#29292c"/><stop offset=".84" stop-color="#151517"/><stop offset="1" stop-color="#737377"/></linearGradient>
+<radialGradient id="f" cy=".46" r=".55"><stop offset=".7" stop-color="#050505" stop-opacity="0"/><stop offset="1" stop-color="#050505" stop-opacity=".67"/></radialGradient>
+</defs>
+<g transform="rotate(-32 115 96)"><rect x="72" y="48" width="96" height="100" rx="46" fill="url(#t)" stroke="#454548"/><ellipse cx="111" cy="98" rx="32" ry="47" fill="#111113"/><rect x="70" y="64" width="61" height="69" rx="25" fill="url(#s)"/></g>
+<path d="M8 58C8 21 40 5 67 5C110 5 134 37 129 72Q123 124 67 132C28 133 7 91 8 58Z" fill="url(#b)" stroke="#5a5a5d"/>
+<path d="M27 65Q26 20 67 20Q107 20 106 65L102 174Q101 211 67 211Q32 211 31 174Z" fill="url(#s)" stroke="url(#e)" stroke-width="2"/>
+<rect x="29" y="22" width="75" height="187" rx="37" fill="url(#f)"/>
+<path d="M37 49Q42 24 72 26" fill="none" stroke="#fff" opacity=".24" stroke-width="2"/>
+<g fill="#0b0b0d" transform="translate(65 65) rotate(14)"><circle r="8"/><rect x="2" y="-16" width="6" height="16"/><rect x="2" y="-23" width="6" height="4"/></g>
+</svg>
