@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/open" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/card" android:gravity="center" android:orientation="vertical" android:padding="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="●  A U R A L" android:textColor="#ff443c" android:textSize="12sp" android:fontFamily="monospace"/>
+<ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:contentDescription="R50i NC"/>
+<TextView android:id="@+id/levels" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#ffffff" android:textSize="13sp" android:text="L —    R —"/>
+<TextView android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center" android:textColor="#cccccc" android:textSize="11sp" android:text="Case —    ↻"/>
+</LinearLayout>
