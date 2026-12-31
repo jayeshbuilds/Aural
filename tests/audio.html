@@ -1,0 +1,33 @@
+<!doctype html><title>Audio tests</title><pre id="result">Pending</pre><script src="../assets/stage.js"></script>
+<script>
+const keep=setInterval(()=>{if(document.getElementById("result").textContent!=="Pending")clearInterval(keep)},1)
+async function render(mode,mono=false,rate=48000){
+ let c=new OfflineAudioContext(2,rate,rate),s=c.createBufferSource(),b=c.createBuffer(2,rate,rate)
+ for(let i=0;i<rate;i++) {
+ let x=i===1000?1:0
+ b.getChannelData(0)[i]=x;b.getChannelData(1)[i]=mono?x:0
+ }
+ s.buffer=b;let stage=createStage(c,s);stage.apply(...mode);s.start()
+ let y=await c.startRendering()
+ let l=y.getChannelData(0),r=y.getChannelData(1),peak=0,tail=0
+ for(let i=0;i<rate;i++){
+ peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]))
+ if(i>1100)tail+=l[i]*l[i]+r[i]*r[i]
+ }
+ return [l[1000],r[1000],peak,tail,stage.binaural]
+}
+(async()=>{
+let data=[]
+for(let rate of [44100,48000]){
+ for(let params of [[1.15,.65,true],[1.15,.65,false],[1.70,1,false],[.5,0,false]]){
+ for(let mono of [true,false]){
+ let [l,r,peak,tail,hrtf]=await render(params,mono,rate)
+ let w=mono||params[2]?1:params[0]
+ if(!(Math.abs(l-.225*(1+w))<.00001&&Math.abs(r-(mono?.45:.225*(1-w)))<.00001&&peak<=1&&hrtf&&((!mono&&!params[2]&&params[1]>0)?tail>1e-6:tail<1e-10)))throw Error([params,mono,l,r,peak,tail,hrtf])
+ data.push([rate,params,mono,l,r,peak,tail])
+ }
+ }
+}
+document.querySelector('pre').textContent='PASS '+data.length+' renders '+JSON.stringify(data)
+})().catch(e=>document.querySelector('pre').textContent='FAIL '+e)
+</script>
