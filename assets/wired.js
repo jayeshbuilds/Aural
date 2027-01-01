@@ -1,7 +1,7 @@
 // The analogue jack reports a route type, never a product identifier.
 let plugged=false, previousMix, wiredGraph
 const wiredPresets={
- Flat:[0,0,0,0,0,0,0,0], 'More bass':[4,2,0,-1,0,0,0,0],
+ Flat:[0,0,0,0,0,0,0,0], 'More bass':[6,3,0,-1,0,0,0,0],
  'Less bass':[-4,-3,-1,0,0,0,0,0], Vocals:[-2,-2,-1,1,2,2,0,0],
  Cinema:[3,1,-1,-1,1,2,1,1], Clarity:[-1,-3,-2,0,1,2,1,0]
 }
@@ -36,9 +36,11 @@ function openWired(){
  $('top').ariaLabel='Back';$('top').innerHTML=icon(8);$('top').onclick=back
  $('pop').hidden=true
  page.innerHTML='';lab.hidden=false
- $('jackCard').after($('playControls'));refreshJack()
+ $('wired').append($('playControls'),$('jackCard'));refreshJack();renderTarget()
  let profile
  try{profile=JSON.parse(localStorage.getItem('jack-v1'))}catch{}
+ const nativeMix=window.Phone?.wiredMix?.()
+ if(nativeMix)profile=decodeMix(nativeMix)
  setBands(profile?.eq||wiredPresets.Flat)
  $('pan').value=profile?.pan||0
  loadMix([profile?.width??100,profile?.depth??0,false])
@@ -74,7 +76,7 @@ function wireAudio(context,source){
  const filters=bands.map((_,i)=>{
   const f=context.createBiquadFilter()
   f.type=i===0?'lowshelf':i===7?'highshelf':'peaking'
-  f.frequency.value=Math.min(100*2**i,context.sampleRate*.45)
+  f.frequency.value=Math.min(i===0?145:100*2**i,context.sampleRate*.45)
   f.Q.value=1.4
   last.connect(f);last=f
   return f
@@ -93,9 +95,9 @@ function wireAudio(context,source){
    if(first)param.value=value
    else param.setTargetAtTime(value,context.currentTime,.012)
   }
-  // Reserve headroom for neighbouring boosts.
-  const peak=Math.max(0,...eq)
-  set(input.gain,10**(-1.5*peak/20))
+  // Stage already reserves 6.9 dB. Trim dense custom boosts, not the entire bass preset.
+  const overlap=Math.max(0,...eq.map((v,i)=>v+.35*(Math.max(0,eq[i-1]||0)+Math.max(0,eq[i+1]||0))))
+  set(input.gain,10**(-Math.max(0,overlap-7.1)/20))
   filters.forEach((f,i)=>set(f.gain,eq[i]))
   set(channels[0].gain,1-Math.max(0,pan))
   set(channels[1].gain,1+Math.min(0,pan))
@@ -111,8 +113,10 @@ window.updateWired=()=>{
    button.setAttribute('aria-pressed',String(eq.join()===wiredPresets[button.textContent].join()))
   $('centre').textContent=pan?(pan<0?'L ':'R ')+Math.abs(pan)+'%':'Centre'
   const preset=Object.keys(wiredPresets).find(k=>wiredPresets[k].join()===eq.join())||'Custom'
+  $('tuningName').textContent=preset+(bypass?' · Aural player bypassed':'')
   window.Phone?.saveJack?.(preset)
   const [width,depth]=routeMix()
+  window.Phone?.playerCurve?.(eq.join(),pan,width,depth)
   try{localStorage.setItem('jack-v1',JSON.stringify({eq,pan,width,depth}))}catch{}
  }
  const active=window.wiredMode&&!bypass
@@ -128,3 +132,23 @@ function refreshJack(){
 }
 $('jackToggle').onclick=()=>Phone.toggleJack()
 $('jackPreview').onclick=()=>Phone.previewJack()
+function renderTarget(){
+ if(!window.Phone?.eqTarget)return
+ $('targetCard').hidden=false
+ const mode=Phone.eqTarget()
+ Array.from($('targets').children).forEach((button,i)=>{
+  button.classList.toggle('on',mode===i)
+  button.setAttribute('aria-pressed',String(mode===i))
+  button.onclick=()=>Phone.playerMode(i)
+ })
+ $('targetInfo').textContent=Phone.eqStatus()
+}
+function decodeMix(text){
+ const values=text.split(',').map(Number)
+ return {eq:values.slice(0,8),pan:values[8],width:values[9],depth:values[10]}
+}
+function widgetMix(text){
+ if(!window.wiredMode)return
+ const m=decodeMix(text)
+ setBands(m.eq);$('pan').value=m.pan;loadMix([m.width,m.depth,false])
+}

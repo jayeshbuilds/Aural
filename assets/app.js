@@ -184,7 +184,7 @@ function gestures(s){return title('Gestures')+'<div class="card">'+(state?'<labe
 function settings(s){return title('Device')+popupSettings()+'<div class="card"><div class="line"><h2>R50i NC</h2><label>A3959</label></div><p>Firmware　 L '+firmware(6)+'　 R '+firmware(11)+'</p>'+
  toggle('wind','Wind reduction',s[68]&1)+toggle('dual','Dual connection',s[73])+toggle('tone','Touch tones',s[72])+
  (state&&[6,11].every(i=>/^\d/.test(firmware(i))&&firmware(i)>='01.60')?toggle('game','Gaming mode',s[78]):'<p>Gaming needs both buds on firmware 01.60 or later.</p>')+
- '</div><div class="card"><button class="row" onclick="Phone.alerts()">Connection alerts <span>↗</span></button><button class="row" onclick="Phone.bluetooth()">Bluetooth settings <span>↗</span></button><p>For the widget, hold a blank area of your home screen and choose Widgets → Aural. Tap its time to refresh. A dash means no reading. Case charge is unavailable on this model’s known protocol.</p></div><p>Aural 0.7 · Independent companion<br>Protocol research by OpenSCQ30 and PearPair · GPLv3</p>'}
+ '</div><div class="card"><button class="row" onclick="Phone.alerts()">Connection alerts <span>↗</span></button><button class="row" onclick="Phone.bluetooth()">Bluetooth settings <span>↗</span></button><p>For the widget, hold a blank area of your home screen and choose Widgets → Aural. Tap its time to refresh. A dash means no reading. Case charge is unavailable on this model’s known protocol.</p></div><p>Aural 0.8 · Independent companion<br>Protocol research by OpenSCQ30 and PearPair · GPLv3</p>'}
 function render(){
  if(window.wiredMode)return
  const s=state||[]
@@ -279,6 +279,6 @@ $('file').onchange=async e=>{
  audio.src=url=URL.createObjectURL(f);$('track').textContent=f.name
  }catch(e){toast('Audio unavailable on this phone')}
 }
-audio.onplay=()=>{ctx?.resume();syncPulse()}
-audio.onpause=syncPulse
+audio.onplay=()=>{window.Phone?.localPlaying?.(true);ctx?.resume();syncPulse()}
+audio.onpause=()=>{window.Phone?.localPlaying?.(false);syncPulse()}
 brand();mix();render();enter()

@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/card" android:padding="9dp" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<TextView android:id="@+id/soundOpen" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/card" android:gravity="center" android:textColor="#FFC443" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="A U R A L  ↗"/>
+</LinearLayout>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<TextView android:id="@+id/current" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/gold" android:gravity="center" android:textColor="#101010" android:textSize="15sp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="More bass"/>
+</LinearLayout>
+</LinearLayout>

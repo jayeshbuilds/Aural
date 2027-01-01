@@ -1,12 +1,22 @@
-# Aural 0.7 for Soundcore R50i NC and wired earphones
+# Aural 0.8 for Soundcore R50i NC and wired earphones
 
-Independent Android 12+ test build for model A3959. No account, Internet permission, microphone access or telemetry. Java handles Bluetooth and the home widget. A bundled WebView displays the interface and provides Web Audio processing. No external web content is required.
+Independent Android 12+ test build for model A3959. No account, Internet permission, microphone access or telemetry. Java handles Bluetooth and the home screen widgets. A bundled WebView displays the interface and provides Web Audio processing. No external web content is required.
 
-**[Download Aural v0.7 APK](downloads/Aural-0.7.apk?raw=true)** · Android 12+ · Experimental build
+**[Download Aural v0.8 APK](downloads/Aural-0.8.apk?raw=true)** · Android 12+ · Experimental build
 
-The wired controls and simulated connection events passed local tests. Background pop-ups still need verification on a physical Android phone.
+This version adds EQ, balance and surround controls for compatible Android players, plus two wired audio widgets. Local audio and widget logic passed automated tests. Support in Spotify and YouTube still needs verification on a physical phone.
 
 ![Soundcore dashboard and sound controls from an earlier build with sample data](preview.png)
+
+## Wired audio in other players
+
+Plug in your headset, open Wired and choose Sessions under Other apps. Reopen your player and start audio. If the status stays on Waiting, try Phone EQ. This experimental option requests Android effects on the entire output mix, which can include other output devices. Unplugging, tapping Off or using Stop on the EQ notification ends processing. Start it again after reconnecting. No overlay permission is needed for these effects.
+
+Android can decline effects individually. Enabled means the Android effect accepted the settings. Some players bypass effects. Compare Flat with More bass, then move the balance and try Cinema. The native surround effect uses Room depth where supported. Some phones provide a fixed strength. Stereo width and simulated reflections are specific to the Aural player. Phone EQ pauses during local playback.
+
+## Home screen
+
+Long-press an empty area and select Widgets → Aural. The small Preset dial cycles EQ presets when you tap the yellow button. Sound desk adds Flat, Bass +, Vocals, left and right steps, centre reset and room toggle. Tap AURAL to open Wired. These widgets edit the saved mix and update running effects. They do not start the background EQ. The original Bluetooth widget remains available.
 
 ## Wired connection pop-up
 
@@ -20,7 +30,7 @@ Open Aural with a 3.5 mm headset plugged in or tap **Wired · 3.5 mm**. Android 
 
 Tap **Choose audio** to open a local file. Adjust the eight bands, select a preset, tap the balance readout to centre it, or try Studio and Cinema under Immersive audio. Compare with original bypasses the EQ, balance and spatial processing. Aural remembers wired tuning separately and pauses its player on unplug.
 
-Wired effects apply only to this player. Spotify, YouTube and calls are unaffected. The animated profile switch runs inside Aural. The Bluetooth overlay, widget and ANC controls remain specific to the R50i NC.
+Other apps default to Off. The animated profile switch runs inside Aural. The Bluetooth overlay, widget and ANC controls remain specific to the R50i NC.
 
 Run `bash tests/wired.sh` with BROWSER set to a Chromium executable to check the UI and offline audio processing. Test plug detection and audio routing separately on a phone.
 
@@ -37,7 +47,7 @@ The previous version ignored live noise updates and read the full state just 350
 ## First connection
 
 1. Pair both earbuds in Android Bluetooth settings under their default name. Close Soundcore so its control connection is free. Leave the earbuds connected to the phone.
-2. Install Aural-0.7.apk on the phone. This is a locally signed test APK. If prompted, permit installation from the file manager for this installation only.
+2. Install Aural-0.8.apk on the phone. This is a locally signed test APK. If prompted, permit installation from the file manager for this installation only.
 3. Tap Connect and allow Nearby devices. Check L and R against Soundcore. If the handshake fails, close Soundcore completely, reconnect both buds and try again. Aural requires a 3959 serial prefix in a valid state packet. Renamed devices and different firmware layouts may fail detection.
 4. Test Normal, Transparency and ANC before applying custom EQ. Each control write requests the state again. Check the resulting mode on the dashboard. Save the current EQ as a preset first if you want to restore it later. The saved copy covers the eight visible bands within +/-6 dB. It cannot preserve a factory preset ID. Your curve is an approximation from the supplied screenshot.
 5. In Device, choose Connection alerts to enable Android notifications. The in-app animated card appears when status is first read. Outside Aural, Android decides whether to show the short heads-up notification. Realme background restrictions and Do Not Disturb may suppress it.
@@ -67,10 +77,11 @@ The app passed five-level command checks, UI confirmation checks, 200 simulated 
 Requires JDK 21, Android platform 35, Build Tools 35, bash and zip. In this directory run
 
     TOOLS="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" bash build.sh
-    javac -d build/check src/Wire.java src/Session.java src/JackState.java tests/JackCheck.java tests/Check.java tests/SessionCheck.java tests/ModeCheck.java
+    javac -d build/check src/Wire.java src/Session.java src/JackState.java src/WidgetMix.java src/EqCurve.java tests/CurveCheck.java tests/JackCheck.java tests/Check.java tests/SessionCheck.java tests/ModeCheck.java
     java -ea -cp build/check app.aural.buds.Check
     java -ea -cp build/check app.aural.buds.SessionCheck
     java -ea -cp build/check app.aural.buds.JackCheck
+    java -ea -cp build/check app.aural.buds.CurveCheck
     java -ea -cp build/check app.aural.buds.ModeCheck
     node tests/audio.js
 

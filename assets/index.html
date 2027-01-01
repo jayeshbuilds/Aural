@@ -14,7 +14,13 @@
 <section id="lab" hidden>
 <div id="wired">
 <div class="line"><div><label>realme</label><h1>Buds 3</h1></div><span id="jack" class="tag">Unplugged</span></div>
-<small>Any 3.5 mm headset · Effects only in Aural</small><div class="phones"><img src="wired.svg" alt="Black wired earphones with gold stems"></div>
+<small>3.5 mm headset · Phone audio controls</small><div class="phones"><img src="wired.svg" alt="Black wired earphones with gold stems"></div>
+<div class="card" id="targetCard" hidden>
+<div class="line"><h2>Other apps</h2><label>Beta</label></div>
+<div class="seg" id="targets"><button>Off</button><button>Sessions</button><button>Phone EQ</button></div>
+<p id="targetInfo" role="status"></p>
+<small>Start Sessions before opening Spotify. If it stays waiting, try Phone EQ. This affects the whole mix, including other outputs, until you unplug or turn it off.</small>
+</div>
 <div class="card" id="jackCard" hidden>
 <button class="row" id="jackToggle" role="switch" aria-checked="false">Wired pop-up <span class="switch"></span></button>
 <p>Show a 4-second card over other apps when you plug in. Uses a background service with a Stop notification.</p>
@@ -22,7 +28,7 @@
 </div>
 <div class="card">
 <div class="line"><h2>Wired EQ</h2><label>±6 dB</label></div>
-<div id="tunings"></div><div id="bands"></div>
+<div id="tunings"></div><small id="tuningName"></small><div id="bands"></div>
 <div class="line"><label for="pan">Balance</label><button id="centre">Centre</button></div>
 <input aria-label="Left and right balance" id="pan" type="range" min="-100" max="100" value="0">
 <div class="line mono"><span>Left</span><span>Right</span></div>
@@ -30,17 +36,17 @@
 </div>
 <div class="title"><h1>Soundstage</h1></div>
 <div id="hardware"></div>
-<div id="spaceCard" class="card"><div class="line"><h2>Immersive audio</h2><label>Local audio</label></div>
+<div id="spaceCard" class="card"><div class="line"><h2>Immersive audio</h2><label>Soundstage</label></div>
 <div id="profiles" class="seg"><button onclick="preset(0)">Stereo</button><button onclick="preset(1)">Studio</button><button onclick="preset(2)">Cinema</button></div>
 <div id="spaceArt"><b id="percent">125%</b></div>
 <input id="width" type="range" min="50" max="170" value="115" aria-label="Stereo width" oninput="adjust()">
 <div class="line mono"><span>Narrow</span><span>Original 100%</span><span>Wide</span></div>
 <div class="line" style="margin:20px 0 0"><label for="depth">Room depth</label><label id="amount"></label></div>
 <input id="depth" type="range" min="0" max="100" value="65" oninput="adjust()">
-<p id="note">Virtual rear and overhead reflections for stereo tracks. <span class="btHint">Turn off earbud 3D for a clean comparison.</span></p>
+<p id="note">Width and virtual reflections apply in Aural. For other apps, Room depth requests Android surround where supported. <span class="btHint">Turn off earbud 3D for a clean comparison.</span></p>
 <div id="playControls"><input type="file" accept="audio/*" hidden id="file"><button class="wide red" onclick="document.querySelector('#file').click()">Choose audio</button>
 <p id="track">Only affects playback here.</p><audio controls id="player"></audio>
-<button class="wide" id="compare" onclick="bypass=!bypass;mix()">Compare with original</button></div></div>
+<button class="wide" id="compare" onclick="bypass=!bypass;mix()">Compare local audio</button></div></div>
 </section>
 <div id="toast" hidden></div><div class="card" id="pop" hidden onclick="this.hidden=true"></div>
 <script src="stage.js"></script><script src="motion.js"></script><script src="app.js"></script><script src="wired.js"></script></html>

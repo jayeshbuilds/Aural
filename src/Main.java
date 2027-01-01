@@ -42,7 +42,7 @@ public class Main extends Activity {
    pending.onReceiveValue(uri!=null&&"content".equals(uri.getScheme())?new Uri[]{uri}:null);pending=null;}
  }
  void refresh(){Link.ui.removeCallbacks(poll);if(loaded&&Link.screen==this){if(allowed())poll.run();else update(null,"Allow Nearby devices to connect",0);}}
- protected void onStart(){super.onStart();Popup.hide();Link.attach(this);checking=false;refresh();}
+ protected void onStart(){super.onStart();Popup.hide();Link.attach(this);syncMix();checking=false;refresh();}
  protected void onStop(){if(loaded)web.evaluateJavascript("if(typeof cancelPending==='function')cancelPending()",null);super.onStop();Link.ui.removeCallbacks(poll);Link.detach(this);}
  final AudioDeviceCallback routes=new AudioDeviceCallback(){
   public void onAudioDevicesAdded(AudioDeviceInfo[] devices){wiredChanged();}
@@ -58,6 +58,10 @@ public class Main extends Activity {
  }
  protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);wiredChanged();}
  boolean pendingJack;
+ void syncMix(){
+  String data=JackService.prefs(this).getString("mix","");
+  if(loaded&&!data.isEmpty())web.evaluateJavascript("window.widgetMix?.("+JSONObject.quote(data)+")",null);
+ }
  void refreshJack(){
   if(loaded)web.evaluateJavascript("window.refreshJack?.()",null);
  }
@@ -73,7 +77,7 @@ public class Main extends Activity {
   }else{stopService(service);Popup.hideJack();}
   refreshJack();
  }
- protected void onDestroy(){loaded=false;getSystemService(AudioManager.class).unregisterAudioDeviceCallback(routes);web.destroy();super.onDestroy();}
+ protected void onDestroy(){loaded=false;getSystemService(AudioManager.class).unregisterAudioDeviceCallback(routes);web.destroy();PlayerEq.setLocal(false);super.onDestroy();}
  public void onBackPressed(){web.evaluateJavascript("back()",v->{if(!"true".equals(v))finish();});}
  public void onRequestPermissionsResult(int n,String[] p,int[] results){refresh();}
  void update(int[] s,String message,int ticket){
@@ -92,7 +96,7 @@ public class Main extends Activity {
   }
   web.evaluateJavascript("receive("+data+","+JSONObject.quote(message==null?"Reconnect":message)+","+ticket+")",null);
  }
- protected void onResume(){super.onResume();
+ protected void onResume(){super.onResume();if(loaded)web.evaluateJavascript("window.renderTarget?.()",null);
   boolean overlay=android.provider.Settings.canDrawOverlays(this);
   if(pendingJack){
    pendingJack=false;
@@ -102,6 +106,18 @@ public class Main extends Activity {
   else if(!overlay&&JackService.running)monitor(false);
   refreshJack();if(loaded)web.evaluateJavascript("if(view==='settings')render()",null);}
  final class Bridge {
+  @JavascriptInterface public void playerMode(int mode){runOnUiThread(()->PlayerEq.select(Main.this,mode));}
+  @JavascriptInterface public void localPlaying(boolean playing){runOnUiThread(()->PlayerEq.setLocal(playing));}
+  @JavascriptInterface public String wiredMix(){return JackService.prefs(Main.this).getString("mix","");}
+  @JavascriptInterface public void playerCurve(String levels,int pan,int width,int depth){
+   if(pan< -100||pan>100||width<50||width>170||depth<0||depth>100)return;
+   try{int[] parsed=EqCurve.parse(levels);runOnUiThread(()->{
+    PlayerEq.setCurve(parsed,pan,depth);
+    SoundWidget.save(Main.this,levels,pan,width,depth);
+   });}catch(IllegalArgumentException ignored){}
+  }
+  @JavascriptInterface public int eqTarget(){return PlayerEq.mode;}
+  @JavascriptInterface public String eqStatus(){return PlayerEq.status;}
   @JavascriptInterface public boolean jackEnabled(){return JackService.enabled(Main.this);}
   @JavascriptInterface public void saveJack(String name){
    if(name!=null&&name.matches("Flat|Clarity|More bass|Less bass|Cinema|Vocals|Custom"))

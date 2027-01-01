@@ -1,11 +1,15 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.aural.buds" android:versionCode="7" android:versionName="0.7">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.aural.buds" android:versionCode="8" android:versionName="0.8">
 <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35"/>
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
 <application android:label="Aural" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/mark" android:allowBackup="false">
+<service android:name=".PlayerEq" android:exported="false" android:foregroundServiceType="specialUse">
+<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-selected equalizer for other media players while a wired headset is connected"/>
+</service>
 <service android:name=".JackService" android:exported="false" android:foregroundServiceType="specialUse">
 <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled analog headset insertion monitor for a brief connection overlay while other apps are visible"/>
 </service>
@@ -17,4 +21,10 @@
 <receiver android:name=".Connection" android:exported="true">
 <intent-filter><action android:name="android.bluetooth.device.action.ACL_CONNECTED"/><action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/></intent-filter>
 </receiver>
+<receiver android:name=".SoundWidget" android:exported="false" android:label="Aural · Preset dial">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/sound_chip"/></receiver>
+<receiver android:name=".SoundPanel" android:exported="false" android:label="Aural · Sound desk">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/sound_panel"/></receiver>
 </application></manifest>
