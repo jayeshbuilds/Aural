@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm')
 let ui={},noop=()=>{},element=()=>({children:[{classList:{toggle:noop}},{classList:{toggle:noop}},{classList:{toggle:noop}}],querySelectorAll:()=>[],append:noop,getContext:()=>({beginPath:noop,arc:noop,fill:noop}),value:100})
-let box={window:{},localStorage:{getItem:()=>null},document:{getElementById:id=>ui[id]||(ui[id]=element()),createElement:element},Phone:{send:noop},setTimeout:noop,clearTimeout:noop,assert}
+let box={animate:noop,syncPulse:noop,confirmed:noop,dock:noop,startOrbit:noop,enter:noop,window:{},localStorage:{getItem:()=>null,setItem:noop},document:{body:{classList:{add:noop,remove:noop}},getElementById:id=>ui[id]||(ui[id]=element()),createElement:element},Phone:{send:noop},setTimeout:noop,clearTimeout:noop,assert}
 vm.createContext(box)
 vm.runInContext(fs.readFileSync('assets/app.js','utf8')+`
 render=()=>{}
@@ -17,7 +17,34 @@ sample[64]=2
 receive(sample,'',1)
 assert(!waiting)
 assert($('toast').textContent==='Confirmed by earbuds')
+sample[65]=0x35;sample[67]=1
+assert(strength(sample).includes('Increase ANC'))
+setLevel(3);receive(sample,'',2)
+assert($('toast').textContent.includes('unconfirmed'))
+sample[64]=0;sample[67]=0;setLevel(3);receive(sample,'',3)
+assert($('toast').textContent==='Confirmed by earbuds')
+assert(strength(sample).includes('Level 3 / 5'))
+sample[74]=1;tune();assert(waiting[0]==='space')
+receive(sample,'',4);assert(!plan&&!waiting&&previous)
+tune();sample[74]=0;receive(sample,'',5);assert(waiting[0]==='eq')
+sample.splice(34,8,...clarity.map(n=>n+120))
+receive(sample,'',6);assert(!plan&&clearActive())
+tune(true);assert(waiting[0]==='eq')
+sample.fill(120,34,42);receive(sample,'',7);assert(waiting[0]==='space')
+sample[74]=1;receive(sample,'',8);assert(!previous&&!plan)
+send('mode',0);assert(waiting);cancelPending();assert(!waiting)
+sample[1]=1;sample[64]=2;receive(sample.slice(),'',-1)
+assert(pairLine(state)==='Both buds'&&modeLine(state)==='Normal')
+sample[1]=0;sample[64]=0;receive(sample.slice(),'',-1)
+assert(pairLine(state)==='Single bud'&&modeLine(state)==='ANC')
 preset(2);assert(+$('width').value===115&&+$('depth').value===65)
 bypass=true;mix();assert($('percent').textContent==='100%'&&$('amount').textContent==='0%')
 `,box)
 console.log('EQ data, reply correlation, Cinema preset and bypass controls passed')
+vm.runInContext(`
+Phone.popupEnabled=()=>true
+assert(popupSettings().includes('Phone.previewOverlay()'))
+Phone.popupEnabled=()=>false
+assert(popupSettings().includes('showCard(state)'))
+`,box)
+console.log("Native and in-app preview routing passed")

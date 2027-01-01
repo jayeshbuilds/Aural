@@ -1,0 +1,20 @@
+#devices{grid-template-columns:1fr 1fr;background:#19191b;margin:14px 0 21px}
+#devices [aria-pressed=true]{background:#efeee9;color:#111}
+#devices #jackTab[aria-pressed=true],#tunings [aria-pressed=true],.wired .red{background:#ffc443;color:#100e07}
+#wired,.wired #hardware,.wired #lab>.title{display:none}
+.wired #wired{display:block}
+.wired{--r:#ffc443}
+#playControls{overflow-wrap:anywhere}
+#wired #playControls{margin:0 0 16px}
+.phones{background:radial-gradient(ellipse,#27241f,transparent 68%);text-align:center;overflow:hidden}
+.phones img{width:100%;height:142px;display:block}
+#bands{display:grid;grid-template-columns:repeat(8,1fr);margin:20px -7px;gap:1px}
+#bands label{display:grid;justify-items:center;letter-spacing:0;text-transform:none;gap:7px;font-size:10px}
+#bands output{color:#fff;font-size:12px}
+#bands div{position:relative;width:100%;height:134px}
+#bands input{position:absolute;left:50%;top:50%;margin:0;width:134px;height:30px;transform:translate(-50%,-50%) rotate(-90deg);touch-action:none}
+#tunings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#tunings button,#centre{font-size:12px;padding:0 4px;min-height:40px}
+#centre{min-width:82px}
+#pan{width:100%;margin:0}
+.wired .btHint{display:none}

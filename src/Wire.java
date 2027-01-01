@@ -9,18 +9,42 @@ final class Wire {
   for(int i=0;i<args.length;i++)b[9+i]=(byte)args[i];
   b[b.length-1]=sum(b);return b;
  }
- static int[] read(DataInputStream in)throws IOException{
+ interface Events {void accept(int command,int[] body);}
+ static int[] read(DataInputStream in)throws IOException{return read(in,(cmd,body)->{});}
+ static int[] read(DataInputStream in,Events events)throws IOException{
   for(;;){
    if(in.readUnsignedByte()!=9 || in.readUnsignedByte()!=255)continue;
    byte[] h={9,-1,0,0,0,0,0,0,0};in.readFully(h,2,7);
    int n=(h[7]&255)+256*(h[8]&255);
    if(n<10||n>4096)throw new IOException("Invalid frame");
    byte[] b=Arrays.copyOf(h,n);in.readFully(b,9,n-9);
-   if(sum(b)!=b[n-1]||b[5]!=1||b[6]!=1||n<89)continue;
+   if(sum(b)!=b[n-1])continue;
+   int cmd=(b[5]&255)*256+(b[6]&255);
+   if(cmd!=0x101&&cmd!=0x601&&cmd!=0x102&&cmd!=0x103)continue;
    int[] state=new int[n-10];for(int i=0;i<state.length;i++)state[i]=b[9+i]&255;
+   if(cmd!=0x101){
+    if(cmd==0x601&&state.length>=7&&state[0]<=2||
+       cmd==0x102&&state.length>=2&&state[1]<=1||
+       cmd==0x103&&state.length>=2)events.accept(cmd,state);
+    continue;
+   }
+   if(n<89)continue;
    if(!new String(b,25,4,StandardCharsets.US_ASCII).equals("3959")||state[64]>2)
     throw new IOException("Model not confirmed");
    return state;
+  }
+ }
+ static boolean noise(String k){
+  return k.equals("mode")||k.equals("level")||k.equals("kind")||k.equals("scene")||k.equals("wind");
+ }
+ static boolean matches(int[] s,String k,int v){
+  switch(k){
+   case "mode":return s[64]==v;
+   case "level":return s[64]==0&&s[67]==0&&(s[65]>>4)==v;
+   case "kind":return s[64]==0&&s[67]==v;
+   case "scene":return s[64]==0&&s[67]==2&&s[70]==v;
+   case "wind":return (s[68]&1)==v;
+   default:return false;
   }
  }
  static String battery(int x){return x<=10?x*10+"%":"—";}

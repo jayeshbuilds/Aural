@@ -12,11 +12,31 @@ async function render(mode,mono=false,rate=48000){
  let l=y.getChannelData(0),r=y.getChannelData(1),peak=0,tail=0
  for(let i=0;i<rate;i++){
  peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]))
- if(i>1100)tail+=l[i]*l[i]+r[i]*r[i]
+ if(i>1190){
+  // Remove the analytically known width filter response to isolate the spatial reflections.
+  const pole=Math.exp(-2*Math.PI*190/rate)
+  const residual=mode[2]||mono?0:.225*(mode[0]-1)*(pole-1)*Math.pow(pole,i-1001)
+  tail+=(l[i]-residual)**2+(r[i]+residual)**2
+ }
  }
  return [l[1000],r[1000],peak,tail,stage.binaural]
 }
+async function widthAt(f){
+ const rate=48000,c=new OfflineAudioContext(2,rate,rate),s=c.createBufferSource(),b=c.createBuffer(2,rate,rate)
+ for(let i=0;i<rate;i++) {
+  const x=.25*Math.sin(i*2*Math.PI*f/rate)
+  b.getChannelData(0)[i]=x;b.getChannelData(1)[i]=-x
+ }
+ s.buffer=b;createStage(c,s).apply(1.5,0,false);s.start()
+ const y=await c.startRendering()
+ let a=0,z=0
+ for(let i=24000;i<rate;i++){a+=y.getChannelData(0)[i]**2;z+=b.getChannelData(0)[i]**2}
+ return Math.sqrt(a/z)/.45
+}
 (async()=>{
+const bass=await widthAt(50),mid=await widthAt(2000)
+if(!(bass<1.06&&mid>1.47))throw Error([bass,mid])
+
 let data=[]
 for(let rate of [44100,48000]){
  for(let params of [[1.15,.65,true],[1.15,.65,false],[1.70,1,false],[.5,0,false]]){
@@ -28,6 +48,6 @@ for(let rate of [44100,48000]){
  }
  }
 }
-document.querySelector('pre').textContent='PASS '+data.length+' renders '+JSON.stringify(data)
+document.querySelector('pre').textContent='PASS '+data.length+' renders, 50 Hz '+bass+', 2 kHz '+mid+' '+JSON.stringify(data)
 })().catch(e=>document.querySelector('pre').textContent='FAIL '+e)
 </script>

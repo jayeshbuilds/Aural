@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150">
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#414144"/><stop offset=".18" stop-color="#ddd"/><stop offset=".4" stop-color="#66666a"/><stop offset=".8" stop-color="#171719"/><stop offset="1" stop-color="#535356"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#935905"/><stop offset=".28" stop-color="#ffda66"/><stop offset=".69" stop-color="#eba91a"/><stop offset="1" stop-color="#854409"/></linearGradient>
+<radialGradient id="tip" cx=".6" cy=".22" r=".8"><stop stop-color="#565659"/><stop offset=".65" stop-color="#161618"/><stop offset="1" stop-color="#050506"/></radialGradient>
+<g id="bud">
+<rect x="22" y="-31" width="57" height="62" rx="29" fill="url(#tip)" stroke="#383838"/>
+<ellipse cx="40" rx="19" ry="30" fill="#0b0b0c"/>
+<rect x="0" y="-29" width="41" height="58" rx="10" fill="url(#steel)"/>
+<path d="M25 -28H32Q43 -28 43 0T32 28H25Z" fill="#0009"/>
+<path d="M-10 20H10L7 56H-7Z" fill="url(#gold)"/>
+<circle r="28" fill="#0c0c0c" stroke="url(#steel)" stroke-width="4"/>
+<circle r="24" fill="url(#steel)" stroke="#adadb0"/>
+<circle r="22" fill="#13131866"/>
+</g></defs>
+<path d="M107 100Q116 148 85 174M211 90Q199 145 240 177" stroke="#49494d" stroke-width="7" fill="none"/>
+<use href="#bud" transform="translate(91 52) rotate(-18)"/>
+<use href="#bud" transform="translate(227 42) rotate(18) scale(-1 1)"/>
+</svg>

@@ -16,6 +16,9 @@ class Check{
   check(Wire.command(s,"space",1),"028601");
   check(Wire.command(s,"game",1),"018701");
   check(Wire.command(s,"eq",60,-20,5,10,15,30,15,30),"0283fefeb4647d8287968796787881717b78787b777c7800");
+  s[64]=2;s[65]=0x55;s[67]=2;
+  for(int i=1;i<=5;i++)check(Wire.command(s,"level",i),"068100"+i+"50000000000");
+  for(int n:new int[]{0,6})try{Wire.command(s,"level",n);throw new AssertionError();}catch(IllegalArgumentException ok){}
   packet[26]++;try{read(packet);throw new AssertionError();}catch(EOFException ok){}
   packet[packet.length-1]=Wire.sum(packet);try{read(packet);throw new AssertionError();}catch(IOException ok){}
   System.out.println("Wire tests passed");

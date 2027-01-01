@@ -21,6 +21,7 @@ public class Panel extends AppWidgetProvider {
   }return b;
  }
  static void show(Context c,int[] s,boolean alert){
+  Popup.status(s);
   AppWidgetManager wm=AppWidgetManager.getInstance(c);
   PendingIntent open=PendingIntent.getActivity(c,0,new Intent(c,Main.class),PendingIntent.FLAG_IMMUTABLE);
   String levels=s==null?"L —     R —":"L "+Wire.battery(s[2])+"     R "+Wire.battery(s[3]);

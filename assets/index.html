@@ -3,23 +3,44 @@
 <title>Aural</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:#000;color:#f6f5f1;margin:0 auto;padding:18px 16px 36px;max-width:510px;font:15px Arial,sans-serif;--r:#ff3931;--m:#a4a4a7;--bg:#19191b;color-scheme:dark}header,.line,.row,.split{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:44px;margin:0 4px 12px}button,select,input{font:inherit;color:inherit;accent-color:var(--r)}button,select{border:0;border-radius:26px;background:#2b2b2e;min-height:43px;padding:0 16px;cursor:pointer}button:active{transform:scale(.96)}button:disabled,fieldset:disabled{opacity:.46}fieldset{border:none;min-width:0;padding:0;margin:0}fieldset:disabled button{opacity:1}h1,h2,h3,p{margin:0}h1{font-size:39px;font-weight:500;letter-spacing:-2px}h2{font-size:20px;font-weight:500;letter-spacing:-.5px}p,small{font-size:13px;line-height:1.5;color:var(--m)}small{display:block;margin-top:5px}.mono,label,.tag,legend{font:11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--m)}.tag{letter-spacing:.6px;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;background:#19191b;border-radius:30px}.tag:before,.dot{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#858588}.live:before,.dot,.red,.on{background:var(--r);color:white}.dot{margin:0 7px 2px 0}#brand{width:108px;height:22px}.round{padding:0;width:44px;height:44px;border-radius:50%;font-size:22px;background:#1c1c1e}svg{vertical-align:middle}.hero{position:relative;height:206px;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:radial-gradient(ellipse,#232326 0,transparent 67%)}.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(#777 1px,transparent 1.25px) center/10px 10px;mask-image:radial-gradient(ellipse,#0008,transparent 71%)}.hero img{height:151px;position:relative;transform:translateY(-10px) rotate(-16deg)}.hero img:first-child{transform:translateY(11px) scaleX(-1) rotate(-16deg)}.levels,.grid,.seg,.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.levels{text-align:center;margin-bottom:20px}.levels b{display:block;font:18px monospace;margin:6px 0}.levels>div+div{border-left:1px solid #262627}.track{background:#303033;border-radius:9px;width:54px;height:4px;margin:auto}.track i{display:block;background:var(--r);height:100%;border-radius:9px}.card,.tile{background:var(--bg);padding:20px;border-radius:26px;margin-bottom:12px}.card>.line{margin-bottom:15px}.card p{margin:8px 0 12px}.modes button{background:none;font-size:12px;padding:0;color:#bbb}.modes span{display:grid;place-items:center;width:60px;height:60px;background:#303033;border-radius:50%;margin:0 auto 9px;color:white}.modes .chosen span{background:var(--r)}.modes .chosen{color:white}.seg{background:#080809;padding:4px;border-radius:26px;gap:3px;margin-top:16px}.seg button{background:none;padding:0 3px;font-size:12px;min-height:38px;color:#bdbdbf}.seg .on{background:#f3f3ef;color:#111}.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{text-align:left;margin:0;min-height:132px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:17px;font-size:17px}.tile .line{width:100%;margin-bottom:20px}.tile small{font:12px monospace}.row{width:100%;background:none;border-radius:0;text-align:left;padding:14px 0;min-height:58px}.row+.row{border-top:1px solid #313134}.switch{width:46px;border-radius:28px;padding:4px;background:#444;flex-shrink:0}.switch:after{content:'';display:block;width:19px;height:19px;background:white;border-radius:50%}.switch.active{background:var(--r)}.active:after{margin-left:auto}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.chips button{font-size:13px;padding:0 13px}.wide{width:100%;margin-top:12px}.title{margin:22px 3px}.title h1{font-size:34px}.muted{color:var(--m)}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:14px 22px;background:#eee;color:black;border-radius:28px;z-index:4;box-shadow:0 3px 20px #0008}#pop{position:fixed;bottom:14px;left:5%;right:5%;border:1px solid #393939;background:#181819;box-shadow:0 0 50px black;text-align:center;animation:up .4s ease-out;z-index:3}#pop img{height:80px;margin:15px}#pop img:first-child{transform:scaleX(-1)}@keyframes up{from{transform:translateY(130%)}}[hidden]{display:none!important}canvas{width:100%;touch-action:none}select{max-width:55%;font-size:14px}input[type=range],audio{width:100%}input[type=range]{margin:12px 0;height:32px}#spaceArt{height:170px;display:grid;place-content:center;position:relative;overflow:hidden}#spaceArt i{position:absolute;left:50%;top:50%;border:1.5px dotted var(--r);width:190px;height:86px;border-radius:50%}#spaceArt b{font:24px monospace}#track{overflow-wrap:anywhere}
-</style>
+.strength{border-top:1px solid #333;margin-top:18px;padding-top:16px}.strength b{font-weight:500}.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 6px}.steps button{padding:0;min-width:0;min-height:44px;border-radius:10px;background:#303033;font:15px monospace}.steps button:first-child,.steps button:last-child{font:22px Arial;background:#0c0c0d}.steps button[aria-pressed=true]{background:var(--r);color:white}.strength .mono{margin:0 15%;font-size:10px}.steps button:disabled{opacity:.4}
+</style><link rel="stylesheet" href="motion.css">
 <header><canvas id="brand"></canvas><button id="top" class="round" aria-label="Settings" onclick="go('settings')"></button></header>
+<link rel="stylesheet" href="wired.css">
+<nav class="seg" id="devices" aria-label="Device profile">
+<button id="btTab" aria-pressed="true" onclick="go('home')">R50i NC</button>
+<button id="jackTab" aria-pressed="false" onclick="openWired()">Wired · 3.5 mm</button></nav>
 <main id="page"></main>
 <section id="lab" hidden>
+<div id="wired">
+<div class="line"><div><label>realme</label><h1>Buds 3</h1></div><span id="jack" class="tag">Unplugged</span></div>
+<small>Any 3.5 mm headset · Effects only in Aural</small><div class="phones"><img src="wired.svg" alt="Black wired earphones with gold stems"></div>
+<div class="card" id="jackCard" hidden>
+<button class="row" id="jackToggle" role="switch" aria-checked="false">Wired pop-up <span class="switch"></span></button>
+<p>Show a 4-second card over other apps when you plug in. Uses a background service with a Stop notification.</p>
+<button class="wide" id="jackPreview">Preview pop-up</button>
+</div>
+<div class="card">
+<div class="line"><h2>Wired EQ</h2><label>±6 dB</label></div>
+<div id="tunings"></div><div id="bands"></div>
+<div class="line"><label for="pan">Balance</label><button id="centre">Centre</button></div>
+<input aria-label="Left and right balance" id="pan" type="range" min="-100" max="100" value="0">
+<div class="line mono"><span>Left</span><span>Right</span></div>
+</div>
+</div>
 <div class="title"><h1>Soundstage</h1></div>
 <div id="hardware"></div>
-<div class="card"><div class="line"><h2>Immersive audio</h2><label>Local audio</label></div>
+<div id="spaceCard" class="card"><div class="line"><h2>Immersive audio</h2><label>Local audio</label></div>
 <div id="profiles" class="seg"><button onclick="preset(0)">Stereo</button><button onclick="preset(1)">Studio</button><button onclick="preset(2)">Cinema</button></div>
 <div id="spaceArt"><b id="percent">125%</b></div>
 <input id="width" type="range" min="50" max="170" value="115" aria-label="Stereo width" oninput="adjust()">
 <div class="line mono"><span>Narrow</span><span>Original 100%</span><span>Wide</span></div>
 <div class="line" style="margin:20px 0 0"><label for="depth">Room depth</label><label id="amount"></label></div>
 <input id="depth" type="range" min="0" max="100" value="65" oninput="adjust()">
-<p id="note">Virtual rear and overhead reflections for stereo tracks. Turn off earbud 3D for a clean comparison.</p>
-<input type="file" accept="audio/*" hidden id="file"><button class="wide red" onclick="document.querySelector('#file').click()">Choose audio</button>
+<p id="note">Virtual rear and overhead reflections for stereo tracks. <span class="btHint">Turn off earbud 3D for a clean comparison.</span></p>
+<div id="playControls"><input type="file" accept="audio/*" hidden id="file"><button class="wide red" onclick="document.querySelector('#file').click()">Choose audio</button>
 <p id="track">Only affects playback here.</p><audio controls id="player"></audio>
-<button class="wide" id="compare" onclick="bypass=!bypass;mix()">Compare with original</button></div>
+<button class="wide" id="compare" onclick="bypass=!bypass;mix()">Compare with original</button></div></div>
 </section>
 <div id="toast" hidden></div><div class="card" id="pop" hidden onclick="this.hidden=true"></div>
-<script src="stage.js"></script><script src="app.js"></script></html>
+<script src="stage.js"></script><script src="motion.js"></script><script src="app.js"></script><script src="wired.js"></script></html>
